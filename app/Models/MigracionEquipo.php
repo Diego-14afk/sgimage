@@ -8,12 +8,25 @@ class MigracionEquipo extends Model
 {
     protected $table = 'migraciones_equipo';
 
+    public const DESTINOS = [
+        'almacen' => 'Regresa a almacén',
+        'baja' => 'Se da de baja',
+    ];
+
     protected $fillable = [
-        'empleado_id', 'equipo_anterior_id', 'equipo_nuevo_id', 'respaldo_id',
-        'fecha', 'observaciones', 'user_id',
+        'empleado_id', 'equipo_anterior_id', 'equipo_nuevo_id', 'destino_equipo_anterior',
+        'respaldo_id', 'fecha', 'observaciones', 'user_id',
     ];
 
     protected $casts = ['fecha' => 'date'];
+
+    protected static function booted(): void
+    {
+        // Quién registró el cambio de equipo: siempre el usuario actual.
+        static::creating(function (MigracionEquipo $migracion) {
+            $migracion->user_id ??= auth()->id();
+        });
+    }
 
     public function empleado()
     {
