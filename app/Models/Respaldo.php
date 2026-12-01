@@ -14,6 +14,14 @@ class Respaldo extends Model
 
     protected $casts = ['fecha' => 'date'];
 
+    protected static function booted(): void
+    {
+        // Quién registró el respaldo: siempre el usuario actual.
+        static::creating(function (Respaldo $respaldo) {
+            $respaldo->user_id ??= auth()->id();
+        });
+    }
+
     public function empleado()
     {
         return $this->belongsTo(Empleado::class);
