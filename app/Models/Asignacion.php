@@ -11,7 +11,7 @@ class Asignacion extends Model
     // equipo_activo_id es una columna virtual calculada por MySQL: no se llena.
     protected $fillable = [
         'equipo_id', 'empleado_id', 'fecha_asignacion', 'fecha_devolucion',
-        'observaciones', 'user_id',
+        'observaciones', 'user_id', 'devuelto_por',
     ];
 
     protected $casts = [
@@ -32,5 +32,11 @@ class Asignacion extends Model
     public function usuario()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    /** Usuario que registró la devolución. */
+    public function devueltoPor()
+    {
+        return $this->belongsTo(User::class, 'devuelto_por');
     }
 }

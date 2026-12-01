@@ -6,6 +6,7 @@ use App\Filament\Resources\Equipos\Pages\CreateEquipo;
 use App\Filament\Resources\Equipos\Pages\EditEquipo;
 use App\Filament\Resources\Equipos\Pages\ListEquipos;
 use App\Filament\Resources\Equipos\RelationManagers\ComponentesRelationManager;
+use App\Filament\Resources\Equipos\RelationManagers\HistorialRelationManager;
 use App\Filament\Resources\Equipos\Schemas\EquipoForm;
 use App\Filament\Resources\Equipos\Tables\EquiposTable;
 use App\Models\Equipo;
@@ -42,6 +43,7 @@ class EquipoResource extends Resource
     {
         return [
             ComponentesRelationManager::class,
+            HistorialRelationManager::class,
         ];
     }
 

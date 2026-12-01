@@ -56,6 +56,7 @@ class BajaService
             $equipo->estado = 'baja';
             $equipo->fecha_baja = $fecha->toDateString();
             $equipo->motivo_baja = $motivo;
+            $equipo->baja_por = auth()->id();
             $equipo->save();
 
             return $equipo;

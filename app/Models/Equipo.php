@@ -73,4 +73,27 @@ class Equipo extends Model
     {
         return $this->hasOne(Asignacion::class)->whereNull('fecha_devolucion');
     }
+
+    /** Usuario que dio de baja el equipo. */
+    public function bajaPor()
+    {
+        return $this->belongsTo(User::class, 'baja_por');
+    }
+
+    public function creadoPor()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /** Cambios de equipo en los que este equipo fue sustituido. */
+    public function migracionesComoAnterior()
+    {
+        return $this->hasMany(MigracionEquipo::class, 'equipo_anterior_id');
+    }
+
+    /** Cambios de equipo en los que este equipo se entregó como nuevo. */
+    public function migracionesComoNuevo()
+    {
+        return $this->hasMany(MigracionEquipo::class, 'equipo_nuevo_id');
+    }
 }

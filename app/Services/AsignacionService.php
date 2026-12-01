@@ -87,6 +87,7 @@ class AsignacionService
             }
 
             $asignacion->fecha_devolucion = $fecha->toDateString();
+            $asignacion->devuelto_por = auth()->id();
             if (filled($observaciones)) {
                 // Se conservan las observaciones de la asignación.
                 $asignacion->observaciones = trim(($asignacion->observaciones ? $asignacion->observaciones."\n" : '').'Devolución: '.$observaciones);

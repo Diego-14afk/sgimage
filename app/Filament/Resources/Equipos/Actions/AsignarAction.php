@@ -61,6 +61,7 @@ class AsignarAction
                 $record->refresh();
                 if ($livewire instanceof EditRecord) {
                     $livewire->refreshFormData(['estado']);
+                    $livewire->dispatch('equipo-actualizado'); // recarga la pestaña Historial
                 }
 
                 Notification::make()
