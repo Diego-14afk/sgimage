@@ -27,6 +27,9 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    // La búsqueda global se limita a equipos y empleados.
+    protected static bool $isGloballySearchable = false;
+
     protected static ?int $navigationSort = 100;
 
     public static function form(Schema $schema): Schema

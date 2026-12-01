@@ -14,6 +14,8 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class EmpleadoResource extends Resource
 {
@@ -24,6 +26,29 @@ class EmpleadoResource extends Resource
     protected static ?string $pluralModelLabel = 'empleados';
 
     protected static ?string $recordTitleAttribute = 'nombre';
+
+    // Búsqueda global (barra superior del panel).
+    protected static int $globalSearchResultsLimit = 10;
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['nombre', 'numero_empleado'];
+    }
+
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        /** @var Empleado $record */
+        return array_filter([
+            'No. empleado' => $record->numero_empleado,
+            'Departamento' => $record->departamento?->nombre,
+            'Situación' => $record->activo ? null : 'Inactivo',
+        ]);
+    }
+
+    public static function getGlobalSearchEloquentQuery(): Builder
+    {
+        return parent::getGlobalSearchEloquentQuery()->with('departamento');
+    }
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 

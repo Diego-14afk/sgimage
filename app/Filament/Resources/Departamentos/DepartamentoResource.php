@@ -24,6 +24,9 @@ class DepartamentoResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nombre';
 
+    // La búsqueda global se limita a equipos y empleados.
+    protected static bool $isGloballySearchable = false;
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
 
     public static function form(Schema $schema): Schema
