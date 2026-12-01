@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Equipos\Tables;
 
 use App\Filament\Resources\Equipos\Actions\AsignarAction;
+use App\Filament\Resources\Equipos\Actions\DarDeBajaAction;
 use App\Filament\Resources\Equipos\Actions\DevolverAction;
 use App\Models\Equipo;
 use Filament\Actions\EditAction;
@@ -78,6 +79,7 @@ class EquiposTable
                 AsignarAction::make(),
                 DevolverAction::make(),
                 EditAction::make(),
+                DarDeBajaAction::make(),
             ]);
     }
 }

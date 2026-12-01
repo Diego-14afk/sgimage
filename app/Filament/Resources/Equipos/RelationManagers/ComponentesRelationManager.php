@@ -32,6 +32,12 @@ class ComponentesRelationManager extends RelationManager
         'otro' => 'Otro',
     ];
 
+    // Los componentes de un equipo dado de baja ya no se modifican.
+    public function isReadOnly(): bool
+    {
+        return $this->getOwnerRecord()->estado === 'baja' || parent::isReadOnly();
+    }
+
     public function form(Schema $schema): Schema
     {
         return $schema->components([

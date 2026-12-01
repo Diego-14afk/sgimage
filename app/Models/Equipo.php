@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Exceptions\ReglaNegocioException;
 use Illuminate\Database\Eloquent\Model;
 
 class Equipo extends Model
@@ -12,6 +13,8 @@ class Equipo extends Model
     ];
 
     protected $casts = ['fecha_adquisicion' => 'date', 'fecha_baja' => 'date'];
+
+    public const EDITABLES_EN_BAJA = ['observaciones', 'updated_at', 'updated_by'];
 
     // Todo equipo nuevo entra al almacén.
     protected $attributes = ['estado' => 'almacen'];
@@ -37,7 +40,22 @@ class Equipo extends Model
             $equipo->updated_by = auth()->id();
         });
         static::updating(function ($equipo) {
+            // Un equipo dado de baja solo admite cambios en sus observaciones.
+            if ($equipo->getOriginal('estado') === 'baja') {
+                $cambios = array_diff(array_keys($equipo->getDirty()), self::EDITABLES_EN_BAJA);
+                if ($cambios !== []) {
+                    throw new ReglaNegocioException(
+                        "El equipo {$equipo->numero_serie} está dado de baja; solo se pueden modificar sus observaciones."
+                    );
+                }
+            }
+
             $equipo->updated_by = auth()->id();
+        });
+
+        // Los equipos nunca se borran físicamente (baja lógica).
+        static::deleting(function ($equipo) {
+            throw new ReglaNegocioException('Los equipos no se pueden eliminar; utilice la acción "Dar de baja".');
         });
     }
 
