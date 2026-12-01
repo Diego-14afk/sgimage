@@ -22,9 +22,9 @@ class EmpleadoResource extends Resource
 
     protected static ?string $pluralModelLabel = 'empleados';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-
     protected static ?string $recordTitleAttribute = 'nombre';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
     public static function form(Schema $schema): Schema
     {

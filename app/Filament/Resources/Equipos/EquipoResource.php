@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Equipos;
 use App\Filament\Resources\Equipos\Pages\CreateEquipo;
 use App\Filament\Resources\Equipos\Pages\EditEquipo;
 use App\Filament\Resources\Equipos\Pages\ListEquipos;
+use App\Filament\Resources\Equipos\RelationManagers\ComponentesRelationManager;
 use App\Filament\Resources\Equipos\Schemas\EquipoForm;
 use App\Filament\Resources\Equipos\Tables\EquiposTable;
 use App\Models\Equipo;
@@ -13,6 +14,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class EquipoResource extends Resource
 {
@@ -22,7 +24,7 @@ class EquipoResource extends Resource
 
     protected static ?string $pluralModelLabel = 'equipos';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedComputerDesktop;
 
     protected static ?string $recordTitleAttribute = 'numero_serie';
 
@@ -39,8 +41,19 @@ class EquipoResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ComponentesRelationManager::class,
         ];
+    }
+
+    // Los equipos nunca se borran físicamente (baja lógica).
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
     }
 
     public static function getPages(): array

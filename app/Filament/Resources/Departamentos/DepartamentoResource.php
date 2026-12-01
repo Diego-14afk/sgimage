@@ -17,14 +17,14 @@ use Filament\Tables\Table;
 class DepartamentoResource extends Resource
 {
     protected static ?string $model = Departamento::class;
-    
+
     protected static ?string $modelLabel = 'departamento';
 
     protected static ?string $pluralModelLabel = 'departamentos';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-
     protected static ?string $recordTitleAttribute = 'nombre';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice;
 
     public static function form(Schema $schema): Schema
     {

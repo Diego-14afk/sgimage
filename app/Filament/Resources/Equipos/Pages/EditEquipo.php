@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Equipos\Pages;
 
 use App\Filament\Resources\Equipos\EquipoResource;
-use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditEquipo extends EditRecord
@@ -12,8 +11,7 @@ class EditEquipo extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [
-            DeleteAction::make(),
-        ];
+        // Sin botón de eliminar: los equipos no se borran, se dan de baja.
+        return [];
     }
 }

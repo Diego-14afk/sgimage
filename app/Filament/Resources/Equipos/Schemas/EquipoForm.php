@@ -2,6 +2,11 @@
 
 namespace App\Filament\Resources\Equipos\Schemas;
 
+use App\Models\Equipo;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class EquipoForm
@@ -20,29 +25,43 @@ class EquipoForm
                 ->maxLength(255),
             Select::make('tipo')
                 ->label('Tipo')
-                ->options([
-                    'laptop' => 'Laptop',
-                    'escritorio' => 'Computadora de escritorio',
-                    'monitor' => 'Monitor',
-                    'impresora' => 'Impresora',
-                    'otro' => 'Otro',
-                ])
+                ->options(Equipo::TIPOS)
                 ->required(),
-            TextInput::make('marca')->label('Marca')->required(),
-            TextInput::make('modelo')->label('Modelo')->required(),
+            TextInput::make('marca')
+                ->label('Marca')
+                ->required()
+                ->maxLength(255),
+            TextInput::make('modelo')
+                ->label('Modelo')
+                ->required()
+                ->maxLength(255),
+            // El estado solo se muestra: cambia únicamente con las acciones
+            // de asignar, devolver y dar de baja. No se envía al guardar.
             Select::make('estado')
                 ->label('Estado')
-                ->options([
-                    'almacen' => 'En almacén',
-                    'asignado' => 'Asignado',
-                    'baja' => 'Baja',
-                ])
+                ->options(Equipo::ESTADOS)
                 ->default('almacen')
-                ->disabled()        // el estado cambia solo con las acciones de asignar y dar de baja
-                ->dehydrated(),
-            TextInput::make('ubicacion_almacen')->label('Ubicación en almacén'),
-            DatePicker::make('fecha_adquisicion')->label('Fecha de adquisición'),
-            Textarea::make('observaciones')->label('Observaciones')->columnSpanFull(),
+                ->disabled()
+                ->dehydrated(false),
+            TextInput::make('ubicacion_almacen')
+                ->label('Ubicación en almacén')
+                ->maxLength(255),
+            DatePicker::make('fecha_adquisicion')
+                ->label('Fecha de adquisición'),
+            DatePicker::make('fecha_baja')
+                ->label('Fecha de baja')
+                ->disabled()
+                ->dehydrated(false)
+                ->visible(fn (?Equipo $record) => $record?->estado === 'baja'),
+            Textarea::make('motivo_baja')
+                ->label('Motivo de baja')
+                ->disabled()
+                ->dehydrated(false)
+                ->columnSpanFull()
+                ->visible(fn (?Equipo $record) => $record?->estado === 'baja'),
+            Textarea::make('observaciones')
+                ->label('Observaciones')
+                ->columnSpanFull(),
         ]);
     }
 }
