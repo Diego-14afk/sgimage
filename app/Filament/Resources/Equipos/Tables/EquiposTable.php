@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Equipos\Tables;
 
+use App\Filament\Resources\Equipos\Actions\AsignarAction;
+use App\Filament\Resources\Equipos\Actions\DevolverAction;
 use App\Models\Equipo;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -73,6 +75,8 @@ class EquiposTable
             ])
             // Sin acciones de borrado: los equipos solo se dan de baja (baja lógica).
             ->recordActions([
+                AsignarAction::make(),
+                DevolverAction::make(),
                 EditAction::make(),
             ]);
     }
